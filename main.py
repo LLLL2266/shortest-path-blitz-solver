@@ -76,6 +76,8 @@ def solve(data: bytes) -> bytes:
             a = str(d) if d != INF else "-1"
             for qi in qidxs:
                 ans[qi] = a
+    if not ans:
+        return b""
     return ("\n".join(ans) + "\n").encode()
 
 
@@ -88,7 +90,7 @@ def main() -> None:
             f.write(out)
         return
     if os.path.isdir("/input"):
-        names = os.listdir("/input")
+        names = sorted(os.listdir("/input"))
         if names:
             in_path = os.path.join("/input", names[0])
             with open(in_path, "rb") as f:
